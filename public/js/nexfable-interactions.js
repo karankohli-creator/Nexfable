@@ -1,270 +1,244 @@
 /**
- * Nex Fable - Interactive Components & Behaviours
- * Features:
- * - Clear Click Circular Service Carousel / Dial
- * - Scroll-Driven Progressive Keyword Highlighting
- * - Accessible FAQ Accordion
- * - Mobile Navigation Toggle
- * - Working Contact Enquiry Form integration (/api/contact)
+ * NexFable Interactions — Dark Galaxy Theme
+ * Service dial, progressive text, FAQ accordion, contact form, mobile nav
  */
-(function() {
+(function () {
   'use strict';
 
-  // 1. Navigation Scroll Effect & Mobile Menu
-  function initNav() {
-    const nav = document.querySelector('.nf-nav');
-    const toggle = document.querySelector('.mobile-toggle');
-    const mobileMenu = document.querySelector('.mobile-menu');
+  /* ─── Service Dial ─── */
+  const dialNodes = document.querySelectorAll('.dial-node');
+  const serviceCards = document.querySelectorAll('.service-card-item');
+  const coreNumber = document.querySelector('.core-number');
+  const coreLabel = document.querySelector('.core-label');
+  const labels = ['Paid Social', 'Content', 'Web Dev', 'SEO & Leads'];
+  let activeIndex = 0;
+  let autoRotateTimer = null;
 
-    if (nav) {
-      window.addEventListener('scroll', function() {
-        if (window.scrollY > 30) {
-          nav.classList.add('scrolled');
-        } else {
-          nav.classList.remove('scrolled');
-        }
-      }, { passive: true });
-    }
-
-    if (toggle && mobileMenu) {
-      toggle.addEventListener('click', function() {
-        const isOpen = mobileMenu.classList.toggle('open');
-        toggle.classList.toggle('active', isOpen);
-        toggle.setAttribute('aria-expanded', isOpen);
-      });
-
-      // Close menu when clicking link
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.remove('open');
-          toggle.classList.remove('active');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-  }
-
-  // 2. Clear Click Circular Service Presentation
-  function initCircularServices() {
-    const dialNodes = document.querySelectorAll('.dial-node');
-    const serviceCards = document.querySelectorAll('.service-card-item');
-    const coreNumber = document.querySelector('.circular-core .core-number');
-    const coreLabel = document.querySelector('.circular-core .core-label');
-
-    if (!dialNodes.length || !serviceCards.length) return;
-
-    let currentIndex = 0;
-    let autoRotateTimer = null;
-    let userInteracted = false;
-
-    const serviceLabels = [
-      'Paid Social',
-      'Content',
-      'Web Dev',
-      'SEO & AI'
-    ];
-
-    function setActiveService(index) {
-      currentIndex = index;
-
-      dialNodes.forEach((node, i) => {
-        node.classList.toggle('active', i === index);
-        node.setAttribute('aria-selected', i === index);
-      });
-
-      serviceCards.forEach((card, i) => {
-        card.classList.toggle('active', i === index);
-      });
-
-      if (coreNumber) {
-        coreNumber.textContent = `0${index + 1}`;
-      }
-      if (coreLabel) {
-        coreLabel.textContent = serviceLabels[index] || `Service ${index + 1}`;
-      }
-    }
-
-    dialNodes.forEach((node, index) => {
-      node.addEventListener('click', () => {
-        userInteracted = true;
-        clearInterval(autoRotateTimer);
-        setActiveService(index);
-      });
+  function activateService(index) {
+    activeIndex = index;
+    dialNodes.forEach((n, i) => {
+      n.classList.toggle('active', i === index);
+      n.setAttribute('aria-selected', i === index ? 'true' : 'false');
     });
-
-    // Auto rotate every 5s if user hasn't clicked
-    function startAutoRotate() {
-      autoRotateTimer = setInterval(() => {
-        if (!userInteracted) {
-          const nextIndex = (currentIndex + 1) % dialNodes.length;
-          setActiveService(nextIndex);
-        }
-      }, 5000);
-    }
-
-    const showcaseSection = document.querySelector('.services-showcase-section');
-    if (showcaseSection) {
-      showcaseSection.addEventListener('mouseenter', () => clearInterval(autoRotateTimer));
-      showcaseSection.addEventListener('mouseleave', () => {
-        if (!userInteracted) startAutoRotate();
-      });
-
-      // Scroll trigger to change service as user scrolls through section
-      let lastScrollY = window.scrollY;
-      window.addEventListener('scroll', () => {
-        if (userInteracted) return;
-        const rect = showcaseSection.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.4 && rect.bottom >= window.innerHeight * 0.6) {
-          const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.4 - rect.top) / rect.height));
-          const targetIndex = Math.min(3, Math.floor(progress * 4));
-          if (targetIndex !== currentIndex) {
-            setActiveService(targetIndex);
-          }
-        }
-      }, { passive: true });
-    }
-
-    startAutoRotate();
+    serviceCards.forEach((c, i) => {
+      c.classList.toggle('active', i === index);
+    });
+    if (coreNumber) coreNumber.textContent = String(index + 1).padStart(2, '0');
+    if (coreLabel) coreLabel.textContent = labels[index] || '';
   }
 
-  // 3. Clear Click Progressive Text Highlighting
-  function initProgressiveText() {
-    const pills = document.querySelectorAll('.highlight-pill');
-    if (!pills.length) return;
+  dialNodes.forEach((node) => {
+    node.addEventListener('click', () => {
+      const idx = parseInt(node.dataset.index, 10);
+      activateService(idx);
+      const targetCard = serviceCards[idx];
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      resetAutoRotate();
+    });
+  });
 
-    function handleScroll() {
-      const windowHeight = window.innerHeight;
-      const triggerPoint = windowHeight * 0.55;
-
-      pills.forEach((pill) => {
-        const rect = pill.getBoundingClientRect();
-        // Check if element is in the active reading focal area
-        if (rect.top <= triggerPoint && rect.bottom >= windowHeight * 0.2) {
-          pill.classList.add('active');
-        } else {
-          pill.classList.remove('active');
-        }
-      });
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial run
-  }
-
-  // 4. Minimal FAQ Accordion
-  function initFAQ() {
-    const triggers = document.querySelectorAll('.faq-trigger');
-
-    triggers.forEach(trigger => {
-      trigger.addEventListener('click', () => {
-        const item = trigger.closest('.faq-item');
-        const isActive = item.classList.contains('active');
-
-        // Optional: close other open items for clean accordion effect
-        document.querySelectorAll('.faq-item').forEach(other => {
-          if (other !== item) {
-            other.classList.remove('active');
-            other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+  // Scroll-sync: highlight the dial node corresponding to the visible service card
+  if (serviceCards.length > 0 && 'IntersectionObserver' in window) {
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = parseInt(entry.target.dataset.index, 10);
+            if (!Number.isNaN(idx)) {
+              activateService(idx);
+            }
           }
         });
-
-        item.classList.toggle('active', !isActive);
-        trigger.setAttribute('aria-expanded', !isActive);
-      });
-    });
+      },
+      { rootMargin: '-35% 0px -35% 0px', threshold: 0.1 }
+    );
+    serviceCards.forEach((card) => cardObserver.observe(card));
   }
 
-  // 5. Contact Enquiry Form Submission (/api/contact)
-  function initContactForm() {
-    const form = document.getElementById('contact-form') || document.querySelector('form[action*="/api/contact"]');
-    if (!form) return;
+  function autoRotate() {
+    activateService((activeIndex + 1) % 4);
+  }
 
-    const feedbackBox = document.getElementById('form-feedback') || (function() {
-      const div = document.createElement('div');
-      div.id = 'form-feedback';
-      div.style.display = 'none';
-      div.style.marginTop = '16px';
-      div.style.padding = '14px 18px';
-      div.style.borderRadius = '8px';
-      div.style.fontSize = '0.95rem';
-      form.appendChild(div);
-      return div;
-    })();
+  function resetAutoRotate() {
+    clearInterval(autoRotateTimer);
+    autoRotateTimer = setInterval(autoRotate, 5000);
+  }
 
-    form.addEventListener('submit', async function(e) {
+  if (dialNodes.length > 0) {
+    resetAutoRotate();
+  }
+
+  /* ─── Progressive Highlight Pills ─── */
+  const pills = document.querySelectorAll('.highlight-pill');
+  if (pills.length > 0) {
+    let pillIndex = 0;
+    const pillObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animatePills();
+            pillObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    const pillSection = document.querySelector('.progressive-text-section');
+    if (pillSection) pillObserver.observe(pillSection);
+
+    function animatePills() {
+      pills.forEach((pill, i) => {
+        setTimeout(() => {
+          pill.classList.add('lit');
+        }, i * 180);
+      });
+    }
+  }
+
+  /* ─── FAQ Accordion ─── */
+  const faqTriggers = document.querySelectorAll('.faq-trigger');
+  faqTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach((openItem) => {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+        openItem.querySelector('.icon').textContent = '+';
+      });
+
+      // Open clicked if it was closed
+      if (!isOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+        trigger.querySelector('.icon').textContent = '−';
+      }
+    });
+  });
+
+  /* ─── Contact Form Handler ─── */
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // Check honeypot
-      const hp = form.querySelector('input[name="website_url_hp"]');
-      if (hp && hp.value) {
-        console.warn('Bot submission prevented.');
-        return;
-      }
+      const formData = new FormData(contactForm);
+      const data = Object.fromEntries(formData.entries());
 
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Send Enquiry';
+      // Honeypot check
+      if (data.website_url_hp) return;
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = 'Sending Enquiry...';
-      }
-
-      feedbackBox.style.display = 'none';
-
-      const formData = new FormData(form);
-      const payload = {
-        fullName: formData.get('fullName') || formData.get('name') || '',
-        email: formData.get('email') || '',
-        phone: formData.get('phone') || '',
-        businessName: formData.get('businessName') || formData.get('company') || '',
-        service: formData.get('service') || 'General Growth Enquiry',
-        message: formData.get('message') || '',
-        adBudget: formData.get('adBudget') || 'Flexible'
-      };
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Submitting...';
 
       try {
-        const response = await fetch('/api/contact', {
+        const res = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(data)
         });
 
-        const result = await response.json();
+        const result = await res.json();
 
-        if (response.ok && result.success) {
-          form.reset();
-          feedbackBox.style.display = 'block';
-          feedbackBox.style.background = 'rgba(37, 211, 102, 0.12)';
-          feedbackBox.style.color = '#128C4A';
-          feedbackBox.style.border = '1px solid rgba(37, 211, 102, 0.3)';
-          feedbackBox.innerHTML = `<strong>Enquiry Received!</strong> ${result.message || 'Thank you for reaching out to Nex Fable. A senior digital strategist will contact you within 24 business hours.'}`;
+        if (result.success) {
+          submitBtn.innerHTML = '✓ Inquiry Received';
+          submitBtn.style.background = '#C6FF00';
+          submitBtn.style.color = '#080808';
+          contactForm.reset();
+          setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.style.background = '';
+            submitBtn.style.color = '';
+            submitBtn.disabled = false;
+          }, 4000);
         } else {
-          feedbackBox.style.display = 'block';
-          feedbackBox.style.background = 'rgba(235, 87, 87, 0.1)';
-          feedbackBox.style.color = '#C53030';
-          feedbackBox.style.border = '1px solid rgba(235, 87, 87, 0.25)';
-          feedbackBox.innerHTML = `<strong>Submission Error:</strong> ${result.error || 'Please check your inputs and try again.'}`;
+          submitBtn.innerHTML = result.error || 'Error — please try again';
+          submitBtn.style.background = '#ff4444';
+          setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.style.background = '';
+            submitBtn.disabled = false;
+          }, 3000);
         }
       } catch (err) {
-        feedbackBox.style.display = 'block';
-        feedbackBox.style.background = 'rgba(235, 87, 87, 0.1)';
-        feedbackBox.style.color = '#C53030';
-        feedbackBox.style.border = '1px solid rgba(235, 87, 87, 0.25)';
-        feedbackBox.innerHTML = '<strong>Network Error:</strong> Unable to connect to server. Please email info@nexfable.in directly or message us on WhatsApp.';
-      } finally {
-        if (submitBtn) {
+        submitBtn.innerHTML = 'Network error — please retry';
+        submitBtn.style.background = '#ff4444';
+        setTimeout(() => {
+          submitBtn.innerHTML = originalText;
+          submitBtn.style.background = '';
           submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnText;
-        }
+        }, 3000);
       }
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function() {
-    initNav();
-    initCircularServices();
-    initProgressiveText();
-    initFAQ();
-    initContactForm();
+  /* ─── Mobile Navigation Toggle ─── */
+  const mobileToggle = document.querySelector('.mobile-toggle');
+  const mobileMenu = document.querySelector('.mobile-menu');
+  const nav = document.querySelector('.nf-nav');
+
+  if (mobileToggle && mobileMenu) {
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      mobileToggle.classList.toggle('open', isOpen);
+      mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Close on link click
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        mobileToggle.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  /* ─── Nav Glassmorphic Effect on Scroll ─── */
+  if (nav) {
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY > 60) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+      lastScroll = scrollY;
+    }, { passive: true });
+  }
+
+  /* ─── Smooth Scroll to Anchors ─── */
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   });
+
+  /* ─── Card Hover Tilt Effect ─── */
+  document.querySelectorAll('.audience-card, .service-card-item').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg) translateY(-2px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
 })();

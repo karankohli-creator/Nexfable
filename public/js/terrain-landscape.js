@@ -1,145 +1,111 @@
 /**
- * Nex Fable - Pre-footer Sculptural Organic 3D Terrain
- * Renders undulating organic landscape hills with purple (#24143D, #743CC8), warm orange (#F28B45), and lavender (#EEE7F8)
+ * Galaxy Star Field Background — NexFable Dark Galaxy Theme
+ * Creates a fixed full-viewport canvas with twinkling stars and subtle parallax
+ * Auto-creates its own canvas element
  */
-(function() {
+(function () {
   'use strict';
 
-  function initTerrain() {
-    const canvas = document.getElementById('terrain-canvas');
-    if (!canvas) return;
+  // Create the star canvas
+  const canvas = document.createElement('canvas');
+  canvas.id = 'galaxy-star-field';
+  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;';
+  document.body.prepend(canvas);
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let mouseX = 0, mouseY = 0;
+  let targetMouseX = 0, targetMouseY = 0;
+  let animId = null;
 
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let animationFrameId = null;
-    let time = 0;
+  const STAR_COUNT = 180;
+  const stars = [];
 
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initStars() {
+    stars.length = 0;
+    for (let i = 0; i < STAR_COUNT; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        size: Math.random() * 1.5 + 0.3,
+        baseOpacity: Math.random() * 0.5 + 0.2,
+        twinkleSpeed: Math.random() * 0.02 + 0.005,
+        twinkleOffset: Math.random() * Math.PI * 2,
+        parallaxFactor: Math.random() * 2 + 0.5,
+        // Some stars have a subtle color tint
+        color: Math.random() > 0.85
+          ? (Math.random() > 0.5 ? '200, 220, 255' : '255, 230, 200')
+          : '255, 255, 255'
+      });
     }
+  }
 
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
+  function draw(time) {
+    ctx.clearRect(0, 0, W, H);
 
-    // 5 sculptural terrain layers with perspective depth
-    const layers = [
-      { speed: 0.004, amp: 28, freq: 0.003, yOffset: 0.45, colorStart: '#2A1646', colorEnd: '#18151E', stroke: 'rgba(242, 139, 69, 0.45)' },
-      { speed: 0.006, amp: 38, freq: 0.0045, yOffset: 0.55, colorStart: '#3A1B63', colorEnd: '#201235', stroke: 'rgba(159, 95, 232, 0.5)' },
-      { speed: 0.008, amp: 48, freq: 0.006, yOffset: 0.65, colorStart: '#4C2482', colorEnd: '#24143D', stroke: 'rgba(238, 231, 248, 0.4)' },
-      { speed: 0.010, amp: 58, freq: 0.0075, yOffset: 0.78, colorStart: '#5E2CA3', colorEnd: '#1F1033', stroke: 'rgba(242, 139, 69, 0.6)' },
-      { speed: 0.012, amp: 68, freq: 0.009, yOffset: 0.88, colorStart: '#743CC8', colorEnd: '#18151E', stroke: 'rgba(255, 235, 220, 0.7)' }
-    ];
+    // Smooth mouse follow
+    mouseX += (targetMouseX - mouseX) * 0.05;
+    mouseY += (targetMouseY - mouseY) * 0.05;
 
-    function draw() {
-      time += 1;
-      ctx.clearRect(0, 0, width, height);
+    const centerX = W / 2;
+    const centerY = H / 2;
 
-      // Sky / Horizon gradient with warm orange sun glow
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-      skyGrad.addColorStop(0, '#100D16');
-      skyGrad.addColorStop(0.4, '#1C132B');
-      skyGrad.addColorStop(0.75, '#2D1540');
-      skyGrad.addColorStop(1, '#3D1B48');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, height);
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
 
-      // Warm glowing horizon orb / sun behind hills
-      const sunX = width * 0.5;
-      const sunY = height * 0.42;
-      const sunRadius = Math.min(width, height) * 0.35;
-      const sunGrad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, sunRadius);
-      sunGrad.addColorStop(0, 'rgba(255, 210, 160, 0.85)');
-      sunGrad.addColorStop(0.2, 'rgba(242, 139, 69, 0.55)');
-      sunGrad.addColorStop(0.6, 'rgba(116, 60, 200, 0.25)');
-      sunGrad.addColorStop(1, 'rgba(16, 13, 22, 0)');
-      ctx.fillStyle = sunGrad;
+      // Twinkle
+      const twinkle = Math.sin(time * s.twinkleSpeed + s.twinkleOffset);
+      const opacity = s.baseOpacity + twinkle * 0.25;
+      if (opacity < 0.05) continue;
+
+      // Parallax offset based on mouse
+      const px = ((mouseX - centerX) / centerX) * s.parallaxFactor;
+      const py = ((mouseY - centerY) / centerY) * s.parallaxFactor;
+
+      const x = s.x + px;
+      const y = s.y + py;
+
+      // Draw star
       ctx.beginPath();
-      ctx.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
+      ctx.arc(x, y, s.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${s.color}, ${Math.max(0, Math.min(1, opacity))})`;
       ctx.fill();
 
-      // Render terrain waves
-      layers.forEach((layer, idx) => {
-        ctx.save();
+      // Subtle glow for larger stars
+      if (s.size > 1.2) {
         ctx.beginPath();
-        const baseLine = height * layer.yOffset;
-        ctx.moveTo(0, height);
-        ctx.lineTo(0, baseLine);
-
-        const step = 8;
-        for (let x = 0; x <= width; x += step) {
-          const t = time * layer.speed;
-          const y = baseLine +
-            Math.sin(x * layer.freq + t) * layer.amp +
-            Math.cos(x * layer.freq * 0.5 - t * 0.8) * (layer.amp * 0.4) +
-            Math.sin(x * layer.freq * 1.5 + t * 1.2) * (layer.amp * 0.25);
-          ctx.lineTo(x, y);
-        }
-
-        ctx.lineTo(width, height);
-        ctx.closePath();
-
-        // Fill with rich gradient
-        const fillGrad = ctx.createLinearGradient(0, baseLine - layer.amp, 0, height);
-        fillGrad.addColorStop(0, layer.colorStart);
-        fillGrad.addColorStop(1, layer.colorEnd);
-        ctx.fillStyle = fillGrad;
+        ctx.arc(x, y, s.size * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.color}, ${opacity * 0.08})`;
         ctx.fill();
-
-        // Contour ridge line with highlight
-        ctx.strokeStyle = layer.stroke;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // Perspective grid lines on terrain
-        if (idx >= 2) {
-          ctx.beginPath();
-          for (let gx = 0; gx < width; gx += 45) {
-            const t = time * layer.speed;
-            const gy = baseLine + Math.sin(gx * layer.freq + t) * layer.amp;
-            ctx.moveTo(gx, gy);
-            ctx.lineTo(gx + (gx - width / 2) * 0.35, height);
-          }
-          ctx.strokeStyle = 'rgba(238, 231, 248, 0.08)';
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-
-        ctx.restore();
-      });
-
-      animationFrameId = requestAnimationFrame(draw);
+      }
     }
 
-    let isVisible = true;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        isVisible = entry.isIntersecting;
-        if (isVisible && !animationFrameId) {
-          animationFrameId = requestAnimationFrame(draw);
-        } else if (!isVisible && animationFrameId) {
-          cancelAnimationFrame(animationFrameId);
-          animationFrameId = null;
-        }
-      });
-    }, { threshold: 0.05 });
-
-    observer.observe(canvas);
-    animationFrameId = requestAnimationFrame(draw);
+    animId = requestAnimationFrame(draw);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTerrain);
-  } else {
-    initTerrain();
-  }
+  // Mouse tracking for parallax
+  document.addEventListener('mousemove', (e) => {
+    targetMouseX = e.clientX;
+    targetMouseY = e.clientY;
+  }, { passive: true });
+
+  // Init
+  resize();
+  initStars();
+  draw(0);
+
+  window.addEventListener('resize', () => {
+    resize();
+    initStars();
+  });
 })();

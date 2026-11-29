@@ -17,10 +17,11 @@
   <meta property="og:site_name" content="Nex Fable">
 
   <!-- Favicon -->
+  <meta name="theme-color" content="#080808">
   <link rel="icon" type="image/png" href="/public/images/nexfable-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/public/css/nexfable-redesign.css">
 
   <script type="application/ld+json">
@@ -40,7 +41,7 @@
   }
   </script>
 </head>
-<body>
+<body class="galaxy-bg">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Header -->
@@ -48,7 +49,7 @@
     <div class="container nav-inner">
       <a href="/" class="brand-logo" aria-label="Nex Fable Homepage">
         <img src="/public/images/nexfable-horizontal.png" alt="Nex Fable" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='inline';">
-        <span style="display:none; font-weight:800; color:#24143D;">Nex Fable<span class="dot">.</span></span>
+        <span style="display:none; font-weight:800; color:#F5F5F5;">Nex Fable<span class="dot">.</span></span>
       </a>
 
       <nav class="nav-links" role="navigation" aria-label="Main Navigation">
@@ -79,13 +80,13 @@
 
   <main id="main-content">
     <!-- About Hero -->
-    <section style="padding: 150px 0 90px 0; background: var(--bg-body);">
+    <section class="dark-hero-section" style="padding: 150px 0 90px 0;">
       <div class="container" style="max-width: 960px; text-align: center;">
-        <span class="section-tag" style="color: var(--orange-core);">About Nex Fable</span>
+        <span class="section-tag">About Nex Fable</span>
         <h1 class="hero-title" style="margin-bottom: 24px;">
-          Creatively driven. Process oriented. Results focused.
+          Creatively driven. Process oriented. <em class="serif-accent">Results focused.</em>
         </h1>
-        <p style="font-size: 1.35rem; color: var(--purple-deep); font-weight: 600; margin-bottom: 28px;">
+        <p style="font-size: 1.35rem; color: var(--accent-green); font-weight: 600; margin-bottom: 28px;">
           Human expertise meets AI-driven capability.
         </p>
         <p class="hero-copy" style="margin: 0 auto 36px auto; max-width: 760px;">
@@ -95,7 +96,7 @@
     </section>
 
     <!-- Agency Pillars -->
-    <section style="padding: 90px 0; background: #FFFFFF; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+    <section class="dark-surface-section">
       <div class="container">
         <div class="section-head">
           <span class="section-tag">Our Core Pillars</span>
@@ -103,26 +104,26 @@
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; max-width: 1140px; margin: 0 auto;">
-          <div style="background: var(--bg-body); padding: 36px; border-radius: var(--radius-md); border: 1px solid var(--border-purple);">
-            <div style="font-size: 1.8rem; font-weight: 800; color: var(--orange-core); margin-bottom: 16px;">01</div>
-            <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 12px;">Creatively Driven</h3>
-            <p style="color: var(--text-muted); line-height: 1.65; font-size: 0.98rem;">
+          <div class="dark-card">
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-pink); margin-bottom: 16px;">01</div>
+            <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;">Creatively Driven</h3>
+            <p style="line-height: 1.65; font-size: 0.98rem;">
               We reject formulaic templates. Every narrative, visual asset, and digital interaction is crafted to highlight what makes your business genuinely irreplaceable.
             </p>
           </div>
 
-          <div style="background: var(--bg-body); padding: 36px; border-radius: var(--radius-md); border: 1px solid var(--border-purple);">
-            <div style="font-size: 1.8rem; font-weight: 800; color: var(--orange-core); margin-bottom: 16px;">02</div>
-            <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 12px;">Process Oriented</h3>
-            <p style="color: var(--text-muted); line-height: 1.65; font-size: 0.98rem;">
+          <div class="dark-card">
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-pink); margin-bottom: 16px;">02</div>
+            <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;">Process Oriented</h3>
+            <p style="line-height: 1.65; font-size: 0.98rem;">
               High performance requires rigorous discipline. From weekly growth sprints to code review standards, our systems ensure reliable delivery without guesswork.
             </p>
           </div>
 
-          <div style="background: var(--bg-body); padding: 36px; border-radius: var(--radius-md); border: 1px solid var(--border-purple);">
-            <div style="font-size: 1.8rem; font-weight: 800; color: var(--orange-core); margin-bottom: 16px;">03</div>
-            <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 12px;">Results Focused</h3>
-            <p style="color: var(--text-muted); line-height: 1.65; font-size: 0.98rem;">
+          <div class="dark-card">
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-pink); margin-bottom: 16px;">03</div>
+            <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;">Results Focused</h3>
+            <p style="line-height: 1.65; font-size: 0.98rem;">
               Vanity metrics do not pay salaries. We measure our impact in qualified pipeline, cost per customer acquired, organic discovery, and long-term enterprise value.
             </p>
           </div>
@@ -131,17 +132,17 @@
     </section>
 
     <!-- Brand Identity Disambiguation Section -->
-    <section style="padding: 100px 0; background: var(--bg-body);">
+    <section style="padding: 100px 0;">
       <div class="container" style="max-width: 880px;">
-        <div style="background: #FFFFFF; border: 2px solid var(--lavender-border); border-radius: var(--radius-lg); padding: 48px; box-shadow: var(--shadow-md);">
-          <span class="section-tag" style="color: var(--purple-core);">Official Brand Clarification</span>
-          <h2 style="font-size: 1.85rem; font-weight: 800; color: var(--purple-deep); margin-bottom: 16px;">
+        <div class="dark-card" style="padding: 48px; border-radius: var(--radius-lg);">
+          <span class="section-tag">Official Brand Clarification</span>
+          <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 16px;">
             Nex Fable is an Independent Brand
           </h2>
-          <p style="color: var(--text-muted); line-height: 1.75; font-size: 1.05rem; margin-bottom: 20px;">
-            Nex Fable operates exclusively under the verified domain <strong style="color: var(--text-main);">https://nexfable.in/</strong>. We are an independent digital agency providing paid social, content marketing, website development, and search engine intelligence.
+          <p style="line-height: 1.75; font-size: 1.05rem; margin-bottom: 20px;">
+            Nex Fable operates exclusively under the verified domain <strong style="color: var(--text-primary);">https://nexfable.in/</strong>. We are an independent digital agency providing paid social, content marketing, website development, and search engine intelligence.
           </p>
-          <p style="color: var(--text-muted); line-height: 1.75; font-size: 1.05rem; margin-bottom: 28px;">
+          <p style="line-height: 1.75; font-size: 1.05rem; margin-bottom: 28px;">
             Nex Fable is not affiliated with, sponsored by, or connected to any other business or phonetic variation, including "NextFable" or "Nextable". All client engagements, correspondence, and contracts originate strictly from our verified channels: <code>info@nexfable.in</code> and <code>+91 8882370875</code>.
           </p>
           <a href="/contact" class="btn-primary">Connect With Nex Fable Leadership &rarr;</a>
@@ -153,12 +154,17 @@
   <!-- Footer -->
   <footer class="nf-footer" role="contentinfo">
     <div class="container">
+      <div class="footer-brand-large">
+        <span class="footer-wordmark">Nex Fable<span class="dot">.</span></span>
+        <p>Nex Fable blends human creative expertise with AI-driven capabilities to solve complex growth challenges.</p>
+      </div>
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="/" class="brand-logo" style="color: #FFFFFF;">
-            <span>Nex Fable<span class="dot">.</span></span>
+          <a href="/" class="brand-logo" aria-label="Nex Fable Homepage">
+            <img src="/public/images/nexfable-horizontal.png" alt="Nex Fable" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='inline';">
+            <span style="display:none; font-weight:800; color:#F5F5F5;">Nex Fable<span class="dot">.</span></span>
           </a>
-          <p>Nex Fable blends human creative expertise with AI-driven capabilities to solve complex growth challenges.</p>
+          <p>Creatively driven, process oriented, results focused.</p>
         </div>
         <div class="footer-col">
           <h4>Navigation</h4>
@@ -183,7 +189,18 @@
           <ul class="footer-links">
             <li><a href="mailto:info@nexfable.in">info@nexfable.in</a></li>
             <li><a href="tel:+918882370875">+91 8882370875</a></li>
-            <li><a href="https://www.instagram.com/nex.fable" target="_blank" rel="noopener noreferrer">Instagram (@nex.fable)</a></li>
+            <li>
+              <a href="https://www.linkedin.com/company/nex-fable/" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 6px;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/nex.fable" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 6px;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                Instagram (@nex.fable)
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -194,6 +211,7 @@
     </div>
   </footer>
 
+  <script src="/public/js/terrain-landscape.js" defer></script>
   <script src="/public/js/nexfable-interactions.js" defer></script>
 </body>
 </html>

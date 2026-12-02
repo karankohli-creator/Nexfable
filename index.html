@@ -30,14 +30,14 @@
   <link rel="icon" type="image/png" href="/public/images/nexfable-icon.png">
   <link rel="apple-touch-icon" href="/public/images/nexfable-icon.png">
 
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#141619">
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/public/css/nexfable-redesign.css?v=20261129">
+  <link rel="stylesheet" href="/public/css/nexfable-redesign.css?v=20261130">
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -61,6 +61,7 @@
         "sameAs": [
           "https://www.linkedin.com/company/nex-fable/",
           "https://www.instagram.com/nex.fable",
+          "https://www.facebook.com/profile.php?id=61597011151205",
           "https://nexfable.in/"
         ]
       },
@@ -69,7 +70,7 @@
         "@id": "https://nexfable.in/#website",
         "url": "https://nexfable.in/",
         "name": "Nex Fable",
-        "description": "Official website of Nex Fable â€” digital marketing, performance media, website development, and AI search visibility.",
+        "description": "Official website of Nex Fable — digital marketing, performance media, website development, and AI search visibility.",
         "publisher": {
           "@id": "https://nexfable.in/#organization"
         }
@@ -133,7 +134,7 @@
 
           <div class="hero-copy-split">
             <p class="hero-copy">
-              Weâ€™re creatively <em>driven</em>, process <em>oriented</em> and results <em>focused</em>. We go deep to understand what makes you different, then weave it into a strategy that reflects your identity across every market touchpoint.
+              We&rsquo;re creatively <em>driven</em>, process <em>oriented</em> and results <em>focused</em>. We go deep to understand what makes you different, then weave it into a strategy that reflects your identity across every market touchpoint.
             </p>
             <p class="hero-copy">
               Nex Fable blends human expertise with AI-driven capability to solve complex growth challenges. You get growth strategy, digital marketing, and web design delivered by specialists who focus on creating true business value with a long-term impact.
@@ -155,8 +156,21 @@
 
     <!-- SECTION 2: CLEAR CLICK CIRCULAR SERVICES PRESENTATION -->
     <section id="services" class="services-showcase-section" aria-label="Our Services Showcase">
+      <!-- Subtle Floating Holographic Metallic Rings Accent -->
+      <svg class="holo-accent-float holo-accent-services" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="holoRingA" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E2E8F0"/>
+            <stop offset="35%" stop-color="#00E5FF"/>
+            <stop offset="70%" stop-color="#A855F7"/>
+            <stop offset="100%" stop-color="#FBBF24"/>
+          </linearGradient>
+        </defs>
+        <circle cx="48" cy="52" r="28" stroke="url(#holoRingA)" stroke-width="6" stroke-opacity="0.75"/>
+        <circle cx="72" cy="68" r="28" stroke="url(#holoRingA)" stroke-width="5" stroke-opacity="0.55"/>
+      </svg>
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-on-scroll">
           <span class="section-tag">What We Do</span>
           <h2 class="section-title">Our services delivered with clarity and <em class="serif-accent">confidence</em></h2>
           <p class="section-subtitle">
@@ -185,7 +199,12 @@
           <div class="service-cards-stack">
             <!-- 01 Paid Social & Performance Marketing -->
             <article class="service-card-item active" data-index="0">
-              <span class="service-card-number">Service 01</span>
+              <div class="service-card-header-row">
+                <span class="service-card-number">Service 01</span>
+                <div class="service-icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+              </div>
               <h3 class="service-card-title">Paid Social & Performance Marketing</h3>
               <p class="service-card-desc">
                 Fresh, creatively-led paid social strategies that reach the right users at the right time. We build data-backed customer acquisition engines that maximise return on ad spend across Meta, Google, and LinkedIn.
@@ -213,7 +232,12 @@
 
             <!-- 02 Content Marketing -->
             <article class="service-card-item" data-index="1">
-              <span class="service-card-number">Service 02</span>
+              <div class="service-card-header-row">
+                <span class="service-card-number">Service 02</span>
+                <div class="service-icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
+              </div>
               <h3 class="service-card-title">Content Marketing</h3>
               <p class="service-card-desc">
                 Producing original, engaging and high-quality content aimed at increasing online visibility. We craft brand stories, editorial assets, and thought leadership that educate your market and build enduring authority.
@@ -241,7 +265,12 @@
 
             <!-- 03 Website Development -->
             <article class="service-card-item" data-index="2">
-              <span class="service-card-number">Service 03</span>
+              <div class="service-card-header-row">
+                <span class="service-card-number">Service 03</span>
+                <div class="service-icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+              </div>
               <h3 class="service-card-title">Website Development</h3>
               <p class="service-card-desc">
                 Delivering meticulously built websites with your ideal customers and marketing performance in mind. Blending custom frontend engineering, intuitive UX, rapid load times, and conversion architecture.
@@ -269,7 +298,12 @@
 
             <!-- 04 SEO & Lead Generation -->
             <article class="service-card-item" data-index="3">
-              <span class="service-card-number">Service 04</span>
+              <div class="service-card-header-row">
+                <span class="service-card-number">Service 04</span>
+                <div class="service-icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 8v6M8 11h6"/></svg>
+                </div>
+              </div>
               <h3 class="service-card-title">SEO & Lead Generation</h3>
               <p class="service-card-desc">
                 We help companies increase their visibility across search engines and AI-driven discovery through technical SEO, content strategy and AI search optimisation. Capture high-intent queries before your competition.
@@ -298,9 +332,9 @@
         </div>
 
         <!-- Core Marketing Principles Statement Banner -->
-        <div class="service-statement-banner">
+        <div class="service-statement-banner reveal-on-scroll">
           <p>
-            â€œOur creative solutions are guided by key marketing principles, ensuring your company receives the business it deserves.â€
+            &ldquo;Our creative solutions are guided by key marketing principles, ensuring your company receives the business it deserves.&rdquo;
           </p>
         </div>
       </div>
@@ -375,9 +409,21 @@
     </section>
 
     <!-- SECTION 4: WHO WE WORK WITH -->
-    <section class="audience-section" aria-label="Who We Work With">
+    <section class="audience-section" aria-label="Who We Work With" style="position: relative; overflow: hidden;">
+      <!-- Subtle Floating Chrome 4-Point Star Accent -->
+      <svg class="holo-accent-float holo-accent-audience" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="holoStar" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="40%" stop-color="#00E5FF"/>
+            <stop offset="75%" stop-color="#A855F7"/>
+            <stop offset="100%" stop-color="#FBBF24"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 4 L60 40 L96 50 L60 60 L50 96 L40 60 L4 50 L40 40 Z" stroke="url(#holoStar)" stroke-width="2" fill="rgba(226,232,240,0.06)"/>
+      </svg>
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-on-scroll">
           <span class="section-tag">Audience & Partnerships</span>
           <h2 class="section-title">Who we work with</h2>
           <p class="section-subtitle">
@@ -547,7 +593,7 @@
         <div class="contact-left">
           <span class="section-tag">Let's Connect</span>
           <h2 class="contact-headline">
-            Letâ€™s create something <em class="serif-accent">great</em>
+            Let&rsquo;s create something <em class="serif-accent">great</em>
           </h2>
           <p class="contact-subtext">
             If you are serious about growth, this is the right place to start. Book a discovery call with our leadership team.
@@ -636,14 +682,51 @@
       </div>
     </section>
 
-    <!-- SECTION 7: PRE-FOOTER SCULPTURAL TERRAIN -->
-    <section class="terrain-section" aria-label="Sculptural Digital Terrain">
-      <div class="terrain-overlay-content">
-        <h3>Enduring Digital Architecture</h3>
-        <p>Built for resilience, visibility, and commercial impact.</p>
+    <!-- SECTION 7: ENDURING DIGITAL ARCHITECTURE CLOSING BANNER -->
+    <section class="architecture-banner" aria-label="Enduring Digital Architecture">
+      <div class="architecture-waves" aria-hidden="true"></div>
+      <div class="container architecture-grid">
+        <div class="reveal-on-scroll">
+          <h2 class="architecture-headline">
+            Enduring Digital <em class="serif-accent">Architecture</em>
+          </h2>
+          <p class="architecture-subtext">
+            Built for resilience, visibility, and commercial impact.
+          </p>
+          <a href="#contact" class="btn-primary">Start a Conversation &rarr;</a>
+        </div>
+
+        <div class="architecture-bolt-wrap" aria-hidden="true">
+          <svg class="architecture-bolt-svg" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="glassBoltFill" x1="30" y1="20" x2="230" y2="300" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="rgba(226,232,240,0.34)"/>
+                <stop offset="30%" stop-color="rgba(0,229,255,0.22)"/>
+                <stop offset="65%" stop-color="rgba(168,85,247,0.24)"/>
+                <stop offset="100%" stop-color="rgba(251,191,36,0.22)"/>
+              </linearGradient>
+              <linearGradient id="glassBoltEdge" x1="20" y1="10" x2="240" y2="310" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8FAFC"/>
+                <stop offset="30%" stop-color="#00E5FF"/>
+                <stop offset="60%" stop-color="#A855F7"/>
+                <stop offset="85%" stop-color="#FF3DA5"/>
+                <stop offset="100%" stop-color="#FBBF24"/>
+              </linearGradient>
+              <linearGradient id="glassBoltFacet" x1="60" y1="40" x2="180" y2="260" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.48)"/>
+                <stop offset="50%" stop-color="rgba(255,255,255,0.04)"/>
+                <stop offset="100%" stop-color="rgba(0,229,255,0.28)"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer refractive glow -->
+            <path d="M155 18L42 174H126L102 302L218 142H134L155 18Z" stroke="url(#glassBoltEdge)" stroke-width="8" stroke-linejoin="round" stroke-opacity="0.22"/>
+            <!-- Main translucent glass lightning bolt -->
+            <path d="M155 18L42 174H126L102 302L218 142H134L155 18Z" fill="url(#glassBoltFill)" stroke="url(#glassBoltEdge)" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Internal beveled glass facet -->
+            <path d="M148 38L64 164H132L116 270L198 152H128L148 38Z" stroke="url(#glassBoltFacet)" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
       </div>
-      <!-- 3D Organic Landscape Canvas -->
-      <canvas id="terrain-canvas" width="1440" height="380"></canvas>
     </section>
   </main>
 
@@ -706,6 +789,12 @@
               </a>
             </li>
             <li>
+              <a href="https://www.facebook.com/profile.php?id=61597011151205" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 6px;"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+                Facebook
+              </a>
+            </li>
+            <li>
               <a href="https://wa.me/918882370875" target="_blank" rel="noopener noreferrer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 6px;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                 WhatsApp Support
@@ -727,8 +816,8 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="/public/js/organic-orb.js?v=20261129" defer></script>
-  <script src="/public/js/terrain-landscape.js?v=20261129" defer></script>
-  <script src="/public/js/nexfable-interactions.js?v=20261129" defer></script>
+  <script src="/public/js/organic-orb.js?v=20261130" defer></script>
+  <script src="/public/js/terrain-landscape.js?v=20261130" defer></script>
+  <script src="/public/js/nexfable-interactions.js?v=20261130" defer></script>
 </body>
 </html>

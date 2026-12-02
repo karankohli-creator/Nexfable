@@ -1,56 +1,66 @@
 /**
- * Holographic Chrome Globe — NexFable Dark Galaxy Theme
- * Pure Canvas 2D — no external dependencies
- * Renders on #hero-orb-canvas
+ * 3D Holographic Glass Globe Sculpture — Nex Fable
+ * Translucent glass sphere with iridescent cyan, teal, violet, silver & warm-amber
+ * reflections, illuminated geographical contours, and soft environmental lighting.
+ * Pure Canvas 2D — zero external dependencies, with reduced-motion support.
  */
 (function () {
   'use strict';
-
-  const COLORS = {
-    pink: '#FF3DA5',
-    green: '#C6FF00',
-    cyan: '#00E5FF',
-    silver: '#C0C0C0',
-    white: '#F5F5F5',
-    bg: '#080808'
-  };
 
   const canvas = document.getElementById('hero-orb-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
-  let W, H, cx, cy, radius;
+  const prefersReducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let W = 520, H = 520, cx = 260, cy = 260, radius = 190;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let angle = 0;
-  let floatOffset = 0;
-  let animId = null;
+  let angle = 0.4;
+  let floatPhase = 0;
+  let shimmerPhase = 0;
   let isVisible = true;
 
-  // Geographic illuminated points (lat, lon in radians)
-  const geoPoints = [
-    { lat: 0.49, lon: 1.29, color: COLORS.pink },     // Delhi
-    { lat: 0.90, lon: -0.07, color: COLORS.cyan },     // London
-    { lat: 0.71, lon: -1.29, color: COLORS.green },    // New York
-    { lat: -0.59, lon: 2.53, color: COLORS.pink },     // Sydney
-    { lat: 0.62, lon: 2.18, color: COLORS.cyan },      // Tokyo
-    { lat: 0.56, lon: 0.21, color: COLORS.green },     // Dubai
-    { lat: -0.40, lon: -0.76, color: COLORS.pink },    // São Paulo
-    { lat: 0.84, lon: -2.07, color: COLORS.cyan },     // San Francisco
-    { lat: 0.02, lon: 0.64, color: COLORS.green },     // Nairobi
-    { lat: 0.41, lon: 1.97, color: COLORS.pink },      // Shanghai
+  // Approximate continental outlines (lat, lon in degrees) for rich visible geography
+  const continents = [
+    // North America
+    [[58,-135],[62,-110],[55,-80],[45,-65],[30,-81],[25,-97],[18,-95],[10,-84],[22,-106],[33,-117],[48,-124],[58,-135]],
+    // South America
+    [[10,-75],[10,-62],[0,-50],[-12,-38],[-23,-43],[-35,-58],[-52,-68],[-42,-74],[-18,-71],[-5,-81],[10,-75]],
+    // Europe
+    [[36,-9],[44,-9],[48,-4],[55,8],[60,5],[68,18],[65,30],[54,28],[46,30],[40,24],[38,14],[42,3],[36,-9]],
+    // Africa
+    [[35,-6],[37,10],[32,32],[15,41],[10,51],[-5,40],[-25,33],[-34,18],[-20,13],[-5,9],[5,-8],[15,-17],[28,-13],[35,-6]],
+    // Asia
+    [[42,28],[55,40],[68,65],[70,115],[62,160],[45,142],[35,129],[22,114],[10,105],[2,103],[12,80],[22,68],[28,48],[35,36],[42,28]],
+    // Australia
+    [[-12,130],[-14,142],[-25,153],[-38,146],[-35,135],[-32,115],[-20,118],[-12,130]]
   ];
 
-  // Connection pairs (indices into geoPoints)
-  const connections = [
-    [0, 1], [0, 5], [1, 2], [2, 7], [3, 4],
-    [4, 9], [5, 8], [6, 2], [7, 4], [8, 0],
-    [1, 5], [3, 8], [9, 0]
+  // Illuminated hub cities (lat, lon in degrees, color)
+  const hubs = [
+    { lat: 28.6, lon: 77.2, color: '#FBBF24' },   // New Delhi (warm gold)
+    { lat: 51.5, lon: -0.1, color: '#00E5FF' },   // London (cyan)
+    { lat: 40.7, lon: -74.0, color: '#A855F7' },  // New York (violet)
+    { lat: 25.2, lon: 55.3, color: '#FBBF24' },   // Dubai (warm gold)
+    { lat: 35.7, lon: 139.7, color: '#14B8A6' },  // Tokyo (teal)
+    { lat: 1.35, lon: 103.8, color: '#00E5FF' },  // Singapore (cyan)
+    { lat: -33.8, lon: 151.2, color: '#FF3DA5' }, // Sydney (pink)
+    { lat: 37.7, lon: -122.4, color: '#14B8A6' }, // San Francisco (teal)
+    { lat: -23.5, lon: -46.6, color: '#FBBF24' }, // Sao Paulo (warm gold)
+    { lat: 52.5, lon: 13.4, color: '#E2E8F0' }    // Berlin (silver)
+  ];
+
+  const arcs = [
+    [0, 1], [0, 3], [0, 5], [1, 2], [2, 7],
+    [3, 9], [4, 5], [5, 6], [7, 4], [1, 8]
   ];
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: 520, height: 520 };
-    const size = Math.min(rect.width, rect.height, 520);
+    const parent = canvas.parentElement;
+    const maxW = parent ? parent.clientWidth : 520;
+    const size = Math.max(280, Math.min(maxW, 520));
     W = size;
     H = size;
     canvas.width = W * dpr;
@@ -60,253 +70,294 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx = W / 2;
     cy = H / 2;
-    radius = W * 0.36;
+    radius = W * 0.37;
   }
 
-  // 3D → 2D projection with perspective
-  function project(lat, lon, r) {
-    const x3 = r * Math.cos(lat) * Math.sin(lon + angle);
-    const y3 = r * Math.sin(lat);
-    const z3 = r * Math.cos(lat) * Math.cos(lon + angle);
-    const perspective = 600;
-    const scale = perspective / (perspective + z3);
+  function degToRad(d) {
+    return (d * Math.PI) / 180;
+  }
+
+  function project(latDeg, lonDeg, r, tilt) {
+    const lat = degToRad(latDeg);
+    const lon = degToRad(lonDeg) + angle;
+    const cosLat = Math.cos(lat);
+    const x0 = r * cosLat * Math.sin(lon);
+    const y0 = r * Math.sin(lat);
+    const z0 = r * cosLat * Math.cos(lon);
+
+    // Slight axial tilt (~15 deg) for natural 3D depth
+    const cosT = Math.cos(tilt);
+    const sinT = Math.sin(tilt);
+    const y3 = y0 * cosT - z0 * sinT;
+    const z3 = y0 * sinT + z0 * cosT;
+
+    const perspective = 680;
+    const scale = perspective / (perspective - z3 * 0.45);
+    const floatY = prefersReducedMotion ? 0 : Math.sin(floatPhase) * 6;
+
     return {
-      x: cx + x3 * scale,
-      y: cy - y3 * scale + Math.sin(floatOffset) * 4,
+      x: cx + x0 * scale,
+      y: cy - y3 * scale + floatY,
       z: z3,
       scale: scale
     };
   }
 
-  // Draw latitude line (ellipse at given latitude)
-  function drawLatLine(lat, opacity) {
-    const steps = 72;
-    ctx.beginPath();
-    for (let i = 0; i <= steps; i++) {
-      const lon = (i / steps) * Math.PI * 2;
-      const p = project(lat, lon, radius);
-      if (i === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    }
-    ctx.strokeStyle = `rgba(200, 220, 255, ${opacity * 0.15})`;
-    ctx.lineWidth = 0.5;
-    ctx.stroke();
-  }
-
-  // Draw longitude line (great circle at given longitude)
-  function drawLonLine(lon, opacity) {
-    const steps = 72;
-    ctx.beginPath();
-    for (let i = 0; i <= steps; i++) {
-      const lat = (i / steps) * Math.PI - Math.PI / 2;
-      const p = project(lat, lon, radius);
-      if (i === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    }
-    ctx.strokeStyle = `rgba(200, 220, 255, ${opacity * 0.12})`;
-    ctx.lineWidth = 0.5;
-    ctx.stroke();
-  }
-
-  // Draw chrome sphere gradient
-  function drawSphereGradient() {
-    const floatY = Math.sin(floatOffset) * 4;
-
-    // Main sphere body — dark glass with iridescent shimmer
-    const grad = ctx.createRadialGradient(
-      cx - radius * 0.3, cy - radius * 0.3 + floatY, radius * 0.05,
-      cx, cy + floatY, radius
+  function drawEnvironmentGlow(floatY) {
+    // Soft ambient backdrop halo separating globe from smoky grey background
+    const halo = ctx.createRadialGradient(
+      cx, cy + floatY, radius * 0.35,
+      cx, cy + floatY, radius * 1.48
     );
-    grad.addColorStop(0, 'rgba(100, 140, 180, 0.08)');
-    grad.addColorStop(0.3, 'rgba(60, 80, 120, 0.05)');
-    grad.addColorStop(0.7, 'rgba(30, 40, 60, 0.04)');
-    grad.addColorStop(1, 'rgba(10, 10, 20, 0.02)');
+    halo.addColorStop(0, 'rgba(45, 212, 191, 0.16)');
+    halo.addColorStop(0.38, 'rgba(139, 92, 246, 0.11)');
+    halo.addColorStop(0.68, 'rgba(251, 191, 36, 0.06)');
+    halo.addColorStop(1, 'rgba(20, 21, 24, 0)');
+
+    ctx.beginPath();
+    ctx.arc(cx, cy + floatY, radius * 1.48, 0, Math.PI * 2);
+    ctx.fillStyle = halo;
+    ctx.fill();
+
+    // Soft warm-amber floor reflection beneath the glass sculpture
+    const floorGlow = ctx.createRadialGradient(
+      cx, cy + radius * 1.06, 4,
+      cx, cy + radius * 1.06, radius * 0.95
+    );
+    floorGlow.addColorStop(0, 'rgba(251, 191, 36, 0.22)');
+    floorGlow.addColorStop(0.45, 'rgba(0, 229, 255, 0.08)');
+    floorGlow.addColorStop(1, 'rgba(20, 21, 24, 0)');
+
+    ctx.save();
+    ctx.translate(cx, cy + radius * 1.06);
+    ctx.scale(1.2, 0.26);
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.85, 0, Math.PI * 2);
+    ctx.fillStyle = floorGlow;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawGlassBody(floatY) {
+    // Translucent smoked-glass core with subtle cyan/violet/silver depth
+    const bodyGrad = ctx.createRadialGradient(
+      cx - radius * 0.32, cy - radius * 0.32 + floatY, radius * 0.08,
+      cx + radius * 0.12, cy + radius * 0.12 + floatY, radius * 1.05
+    );
+    bodyGrad.addColorStop(0, 'rgba(226, 232, 240, 0.22)');
+    bodyGrad.addColorStop(0.28, 'rgba(56, 189, 248, 0.12)');
+    bodyGrad.addColorStop(0.58, 'rgba(30, 34, 42, 0.55)');
+    bodyGrad.addColorStop(0.86, 'rgba(139, 92, 246, 0.16)');
+    bodyGrad.addColorStop(1, 'rgba(226, 232, 240, 0.26)');
 
     ctx.beginPath();
     ctx.arc(cx, cy + floatY, radius, 0, Math.PI * 2);
-    ctx.fillStyle = grad;
+    ctx.fillStyle = bodyGrad;
     ctx.fill();
+  }
 
-    // Iridescent rim glow
-    const rimAngle = angle * 0.5;
+  function drawGraticule(tilt) {
+    // Latitude rings
+    for (let lat = -60; lat <= 60; lat += 30) {
+      ctx.beginPath();
+      for (let lon = 0; lon <= 360; lon += 6) {
+        const p = project(lat, lon, radius * 0.99, tilt);
+        if (lon === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = lat === 0 ? 'rgba(226, 232, 240, 0.24)' : 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = lat === 0 ? 1 : 0.65;
+      ctx.stroke();
+    }
+
+    // Longitude meridians
+    for (let lon = 0; lon < 360; lon += 30) {
+      ctx.beginPath();
+      for (let lat = -90; lat <= 90; lat += 6) {
+        const p = project(lat, lon, radius * 0.99, tilt);
+        if (lat === -90) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
+      ctx.lineWidth = 0.65;
+      ctx.stroke();
+    }
+  }
+
+  function drawContinents(tilt) {
+    continents.forEach((poly) => {
+      const pts = poly.map(([lat, lon]) => project(lat, lon, radius * 0.995, tilt));
+
+      // Draw back-hemisphere segments softly, front-hemisphere segments brightly in warm gold/cyan
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        const avgZ = (a.z + b.z) * 0.5;
+        const frontFactor = Math.max(0, Math.min(1, (avgZ + radius * 0.25) / (radius * 1.15)));
+
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+
+        if (avgZ > 0) {
+          ctx.strokeStyle = `rgba(251, 191, 36, ${0.35 + frontFactor * 0.58})`;
+          ctx.lineWidth = 1.65;
+          ctx.shadowColor = 'rgba(251, 191, 36, 0.55)';
+          ctx.shadowBlur = 6;
+        } else {
+          ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 + frontFactor * 0.18})`;
+          ctx.lineWidth = 0.85;
+          ctx.shadowBlur = 0;
+        }
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+    });
+  }
+
+  function drawArcsAndHubs(tilt) {
+    const projected = hubs.map((h) => ({
+      ...project(h.lat, h.lon, radius * 1.005, tilt),
+      color: h.color
+    }));
+
+    // Connection arcs
+    arcs.forEach(([i, j]) => {
+      const p1 = projected[i];
+      const p2 = projected[j];
+      if (p1.z < -radius * 0.2 && p2.z < -radius * 0.2) return;
+
+      const midX = (p1.x + p2.x) * 0.5;
+      const midY = (p1.y + p2.y) * 0.5;
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      const nx = -(p2.y - p1.y) / dist;
+      const ny = (p2.x - p1.x) / dist;
+      const cpx = midX + nx * dist * 0.18;
+      const cpy = midY + ny * dist * 0.18;
+
+      const vis = Math.max(0.12, Math.min(0.75, ((p1.z + p2.z) * 0.5 + radius) / (2 * radius)));
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.quadraticCurveTo(cpx, cpy, p2.x, p2.y);
+      ctx.strokeStyle = `rgba(56, 189, 248, ${vis * 0.65})`;
+      ctx.lineWidth = 1.05;
+      ctx.stroke();
+    });
+
+    // Illuminated hubs sorted back-to-front
+    [...projected].sort((a, b) => a.z - b.z).forEach((p) => {
+      const depth = Math.max(0.15, (p.z + radius) / (2 * radius));
+      const size = 2.6 + depth * 2.2;
+
+      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, size * 4.2);
+      glow.addColorStop(0, p.color);
+      glow.addColorStop(0.35, hexToRgba(p.color, depth * 0.45));
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, size * 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = glow;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, size * 0.75, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+    });
+  }
+
+  function drawChromeRimAndReflections(floatY) {
+    // Rotating iridescent rim reflection (cyan -> teal -> violet -> silver -> warm yellow)
     const rimGrad = ctx.createLinearGradient(
-      cx + Math.cos(rimAngle) * radius,
-      cy + Math.sin(rimAngle) * radius + floatY,
-      cx - Math.cos(rimAngle) * radius,
-      cy - Math.sin(rimAngle) * radius + floatY
+      cx + Math.cos(shimmerPhase) * radius,
+      cy + Math.sin(shimmerPhase) * radius + floatY,
+      cx - Math.cos(shimmerPhase) * radius,
+      cy - Math.sin(shimmerPhase) * radius + floatY
     );
-    rimGrad.addColorStop(0, 'rgba(255, 61, 165, 0.12)');
-    rimGrad.addColorStop(0.3, 'rgba(0, 229, 255, 0.08)');
-    rimGrad.addColorStop(0.6, 'rgba(198, 255, 0, 0.06)');
-    rimGrad.addColorStop(1, 'rgba(192, 192, 192, 0.04)');
+    rimGrad.addColorStop(0, 'rgba(226, 232, 240, 0.85)');
+    rimGrad.addColorStop(0.25, 'rgba(0, 229, 255, 0.68)');
+    rimGrad.addColorStop(0.5, 'rgba(168, 85, 247, 0.55)');
+    rimGrad.addColorStop(0.75, 'rgba(251, 191, 36, 0.65)');
+    rimGrad.addColorStop(1, 'rgba(20, 184, 166, 0.75)');
 
     ctx.beginPath();
     ctx.arc(cx, cy + floatY, radius, 0, Math.PI * 2);
     ctx.strokeStyle = rimGrad;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.4;
     ctx.stroke();
 
-    // Outer glow
-    const outerGlow = ctx.createRadialGradient(
-      cx, cy + floatY, radius * 0.9,
-      cx, cy + floatY, radius * 1.3
+    // Inner metallic bevel
+    ctx.beginPath();
+    ctx.arc(cx, cy + floatY, radius - 2.5, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Top-left glass specular highlight crescent
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy + floatY, radius - 3, 0, Math.PI * 2);
+    ctx.clip();
+
+    const spec = ctx.createRadialGradient(
+      cx - radius * 0.42, cy - radius * 0.45 + floatY, radius * 0.02,
+      cx - radius * 0.35, cy - radius * 0.38 + floatY, radius * 0.65
     );
-    outerGlow.addColorStop(0, 'rgba(0, 229, 255, 0.04)');
-    outerGlow.addColorStop(0.5, 'rgba(255, 61, 165, 0.02)');
-    outerGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-    ctx.beginPath();
-    ctx.arc(cx, cy + floatY, radius * 1.3, 0, Math.PI * 2);
-    ctx.fillStyle = outerGlow;
-    ctx.fill();
+    spec.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+    spec.addColorStop(0.35, 'rgba(226, 232, 240, 0.14)');
+    spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = spec;
+    ctx.fillRect(cx - radius, cy - radius + floatY, radius * 2, radius * 2);
+    ctx.restore();
   }
 
-  // Draw connection arc between two points
-  function drawConnection(p1, p2, color) {
-    if (p1.z < -radius * 0.3 && p2.z < -radius * 0.3) return; // Both behind
-
-    const midX = (p1.x + p2.x) / 2;
-    const midY = (p1.y + p2.y) / 2;
-    const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-    const bulge = dist * 0.15;
-    const nx = -(p2.y - p1.y) / dist;
-    const ny = (p2.x - p1.x) / dist;
-    const cpx = midX + nx * bulge;
-    const cpy = midY + ny * bulge;
-
-    const alpha = Math.min(
-      (p1.z + radius) / (2 * radius),
-      (p2.z + radius) / (2 * radius)
-    ) * 0.4;
-
-    if (alpha < 0.02) return;
-
-    ctx.beginPath();
-    ctx.moveTo(p1.x, p1.y);
-    ctx.quadraticCurveTo(cpx, cpy, p2.x, p2.y);
-    ctx.strokeStyle = color.replace(')', `, ${alpha})`).replace('rgb', 'rgba');
-    ctx.lineWidth = 0.8;
-    ctx.stroke();
+  function hexToRgba(hex, alpha) {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   }
 
-  // Draw a glowing dot
-  function drawGlowDot(x, y, z, color, baseSize) {
-    const alpha = ((z + radius) / (2 * radius)) * 0.9 + 0.1;
-    if (alpha < 0.05) return;
-
-    const size = baseSize * (0.6 + alpha * 0.4);
-
-    // Outer glow
-    const glow = ctx.createRadialGradient(x, y, 0, x, y, size * 4);
-    glow.addColorStop(0, color.replace(')', `, ${alpha * 0.5})`).replace('rgb', 'rgba').replace('#', ''));
-    glow.addColorStop(1, 'rgba(0,0,0,0)');
-
-    // Convert hex to rgba for glow
-    const r = parseInt(color.slice(1, 3), 16);
-    const g = parseInt(color.slice(3, 5), 16);
-    const b = parseInt(color.slice(5, 7), 16);
-
-    const glowGrad = ctx.createRadialGradient(x, y, 0, x, y, size * 5);
-    glowGrad.addColorStop(0, `rgba(${r},${g},${b},${alpha * 0.6})`);
-    glowGrad.addColorStop(0.4, `rgba(${r},${g},${b},${alpha * 0.15})`);
-    glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
-
-    ctx.beginPath();
-    ctx.arc(x, y, size * 5, 0, Math.PI * 2);
-    ctx.fillStyle = glowGrad;
-    ctx.fill();
-
-    // Core dot
-    ctx.beginPath();
-    ctx.arc(x, y, size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
-    ctx.fill();
-
-    // White center highlight
-    ctx.beginPath();
-    ctx.arc(x, y, size * 0.4, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${alpha * 0.8})`;
-    ctx.fill();
-  }
-
-  function draw() {
+  function renderFrame() {
     ctx.clearRect(0, 0, W, H);
+    const floatY = prefersReducedMotion ? 0 : Math.sin(floatPhase) * 6;
+    const tilt = 0.24;
 
-    // Draw sphere gradient first
-    drawSphereGradient();
-
-    // Draw latitude lines
-    for (let lat = -60; lat <= 60; lat += 30) {
-      drawLatLine((lat * Math.PI) / 180, 1);
-    }
-
-    // Draw longitude lines
-    for (let lon = 0; lon < 360; lon += 30) {
-      drawLonLine((lon * Math.PI) / 180, 1);
-    }
-
-    // Project all geo points
-    const projected = geoPoints.map((gp) => {
-      const p = project(gp.lat, gp.lon, radius);
-      return { ...p, color: gp.color };
-    });
-
-    // Draw connections (behind points)
-    connections.forEach(([i, j]) => {
-      const p1 = projected[i];
-      const p2 = projected[j];
-      const r = parseInt(p1.color.slice(1, 3), 16);
-      const g = parseInt(p1.color.slice(3, 5), 16);
-      const b = parseInt(p1.color.slice(5, 7), 16);
-      drawConnection(p1, p2, `rgb(${r},${g},${b})`);
-    });
-
-    // Draw geo points (sorted by z for proper layering)
-    const sorted = [...projected].sort((a, b) => a.z - b.z);
-    sorted.forEach((p) => {
-      drawGlowDot(p.x, p.y, p.z, p.color, 3);
-    });
-
-    // Specular highlight on sphere
-    const floatY = Math.sin(floatOffset) * 4;
-    const specGrad = ctx.createRadialGradient(
-      cx - radius * 0.25, cy - radius * 0.3 + floatY, 0,
-      cx - radius * 0.25, cy - radius * 0.3 + floatY, radius * 0.5
-    );
-    specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.04)');
-    specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.beginPath();
-    ctx.arc(cx, cy + floatY, radius, 0, Math.PI * 2);
-    ctx.fillStyle = specGrad;
-    ctx.fill();
+    drawEnvironmentGlow(floatY);
+    drawGlassBody(floatY);
+    drawGraticule(tilt);
+    drawContinents(tilt);
+    drawArcsAndHubs(tilt);
+    drawChromeRimAndReflections(floatY);
   }
 
-  function animate(time) {
-    if (!isVisible) {
-      animId = requestAnimationFrame(animate);
-      return;
+  function animate() {
+    if (isVisible) {
+      angle += 0.0024;
+      floatPhase += 0.018;
+      shimmerPhase += 0.007;
+      renderFrame();
     }
-
-    angle += 0.003; // Slow rotation (~35s full rotation)
-    floatOffset += 0.015; // Gentle float
-
-    draw();
-    animId = requestAnimationFrame(animate);
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(animate);
+    }
   }
 
-  // Intersection Observer for performance
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0].isIntersecting;
-      },
-      { threshold: 0.1 }
+      (entries) => { isVisible = entries[0].isIntersecting; },
+      { threshold: 0.05 }
     );
     observer.observe(canvas);
   }
 
-  // Init
   resize();
-  animate(0);
-  window.addEventListener('resize', resize);
+  renderFrame();
+  if (!prefersReducedMotion) {
+    requestAnimationFrame(animate);
+  }
+  window.addEventListener('resize', () => {
+    resize();
+    renderFrame();
+  });
 })();

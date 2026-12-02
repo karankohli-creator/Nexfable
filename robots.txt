@@ -10,6 +10,12 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
@@ -20,9 +26,6 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: Applebot
-Allow: /
-
-User-agent: Bingbot
 Allow: /
 
 Sitemap: https://nexfable.in/sitemap.xml

@@ -45,19 +45,43 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": "https://nexfable.in/#organization",
         "name": "Nex Fable",
-        "alternateName": ["NexFable"],
+        "alternateName": ["NexFable", "NEXFABLE"],
         "url": "https://nexfable.in/",
         "logo": {
           "@type": "ImageObject",
+          "@id": "https://nexfable.in/#logo",
           "url": "https://nexfable.in/public/images/nexfable-horizontal.png",
           "caption": "Nex Fable Logo"
         },
-        "description": "Nex Fable is a premier independent digital growth agency specializing in paid social, performance marketing, content marketing, website development, technical SEO, and AI search optimization. It is not affiliated with any other business named NextFable or Nextable.",
+        "image": "https://nexfable.in/public/images/nexfable-horizontal.png",
+        "description": "Nex Fable (NexFable) is an independent digital growth and marketing agency specializing in paid social, performance marketing, content marketing, website development, technical SEO, and AI search optimization (GEO). It is not affiliated with NextFable, Nextable, or The Nexfal.",
         "email": "info@nexfable.in",
         "telephone": "+918882370875",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "New Delhi",
+          "addressCountry": "IN"
+        },
+        "areaServed": "Worldwide",
+        "knowsAbout": [
+          "Paid Social Marketing",
+          "Performance Marketing",
+          "Content Marketing",
+          "Website Development",
+          "Technical SEO",
+          "Generative Engine Optimization",
+          "Lead Generation"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+918882370875",
+          "email": "info@nexfable.in",
+          "contactType": "sales",
+          "availableLanguage": ["English"]
+        },
         "sameAs": [
           "https://www.linkedin.com/company/nex-fable/",
           "https://www.instagram.com/nex.fable",
@@ -70,10 +94,115 @@
         "@id": "https://nexfable.in/#website",
         "url": "https://nexfable.in/",
         "name": "Nex Fable",
+        "alternateName": "NexFable",
         "description": "Official website of Nex Fable — digital marketing, performance media, website development, and AI search visibility.",
+        "inLanguage": "en",
         "publisher": {
           "@id": "https://nexfable.in/#organization"
         }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://nexfable.in/#webpage",
+        "url": "https://nexfable.in/",
+        "name": "Nex Fable | Digital Solutions, For Businesses People Remember",
+        "isPartOf": { "@id": "https://nexfable.in/#website" },
+        "about": { "@id": "https://nexfable.in/#organization" },
+        "primaryImageOfPage": { "@id": "https://nexfable.in/#logo" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://nexfable.in/#services",
+        "name": "Nex Fable Core Services",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Paid Social & Performance Marketing",
+            "url": "https://nexfable.in/services/performance-marketing"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Content Marketing",
+            "url": "https://nexfable.in/services/content-marketing"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Website Development",
+            "url": "https://nexfable.in/services/website-development"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "SEO & Lead Generation",
+            "url": "https://nexfable.in/services/seo-lead-generation"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://nexfable.in/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes Nex Fable different from traditional agencies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nex Fable brings together human creative intelligence with modern AI-driven computational workflows. Unlike agencies that treat creative and development as separate silos, we engineer integrated growth systems where brand storytelling, custom web architecture, and organic search visibility reinforce one another."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Nex Fable optimize for Google AI Overviews and AI search engines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We practice Generative Engine Optimisation (GEO) alongside technical SEO. This includes deploying rich Schema.org structured data, semantic content clustering, entity-based knowledge architecture, and authoritative brand footprint signals so that modern AI models (like Google AI Overviews, Perplexity, and ChatGPT) accurately discover and cite your brand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Nex Fable affiliated with any other similarly named company?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Nex Fable (official website: https://nexfable.in/) is a completely independent digital agency brand. We have no affiliation, partnership, or corporate relation with any similarly named business such as NextFable, Nextable, or other phonetic variations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What core services does Nex Fable provide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We specialize in four core areas: 01 Paid Social & Performance Marketing, 02 Content Marketing, 03 Website Development, and 04 SEO & Lead Generation. Each service is tailored to deliver measurable commercial returns."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is your typical onboarding process and timeline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We begin with a commercial discovery call to audit your current market position and growth objectives. From there, we formulate a structured 90-day strategy roadmap and commence execution within 5 to 7 business days following alignment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are project engagements and pricing structured?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every partnership is custom-scoped based on your commercial objectives, timeline, and growth goals. We do not use rigid low-tier commodity packages. Instead, we offer transparent value-driven retainers and project sprints tailored to deliver measurable ROI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do we get started?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Simply complete our enquiry form below, send an email to info@nexfable.in, or connect directly on WhatsApp at +91 8882370875. A senior strategist will review your requirements and coordinate your initial discovery session."
+            }
+          }
+        ]
       }
     ]
   }

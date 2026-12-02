@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -159,6 +160,16 @@ function appendJsonRecord(filename, record) {
 }
 
 const server = http.createServer(async (req, res) => {
+  const hostHeader = (req.headers.host || '').toLowerCase();
+  if (hostHeader.startsWith('www.')) {
+    const cleanHost = hostHeader.slice(4);
+    res.writeHead(301, {
+      'Location': `https://${cleanHost}${req.url}`,
+      'Cache-Control': 'public, max-age=31536000'
+    });
+    return res.end();
+  }
+
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   let pathname = decodeURIComponent(parsedUrl.pathname);
 
@@ -204,6 +215,28 @@ const server = http.createServer(async (req, res) => {
       'Cache-Control': 'public, max-age=31536000'
     });
     return res.end();
+  }
+
+  // Canonical clean-URL 301 redirects (.html, /index, and trailing slashes)
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    const searchSuffix = parsedUrl.search || '';
+    if (pathname === '/index.html' || pathname === '/index') {
+      res.writeHead(301, { 'Location': '/' + searchSuffix, 'Cache-Control': 'public, max-age=31536000' });
+      return res.end();
+    }
+    if (pathname === '/services/index.html' || pathname === '/services/index') {
+      res.writeHead(301, { 'Location': '/services' + searchSuffix, 'Cache-Control': 'public, max-age=31536000' });
+      return res.end();
+    }
+    if (pathname.endsWith('.html') && fs.existsSync(path.join(__dirname, pathname))) {
+      const cleanDest = pathname.slice(0, -5) || '/';
+      res.writeHead(301, { 'Location': cleanDest + searchSuffix, 'Cache-Control': 'public, max-age=31536000' });
+      return res.end();
+    }
+    if (pathname.length > 1 && pathname.endsWith('/') && !pathname.startsWith('/api/')) {
+      res.writeHead(301, { 'Location': normalizedLookupPath + searchSuffix, 'Cache-Control': 'public, max-age=31536000' });
+      return res.end();
+    }
   }
 
   // Handle API routes
@@ -465,10 +498,16 @@ const server = http.createServer(async (req, res) => {
       // Return custom 404 page if exists
       const notFoundPath = path.join(__dirname, '404.html');
       if (fs.existsSync(notFoundPath)) {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.writeHead(404, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Robots-Tag': 'noindex, follow'
+        });
         fs.createReadStream(notFoundPath).pipe(res);
       } else {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.writeHead(404, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, follow'
+        });
         res.end('404 Not Found - Nexfable');
       }
       return;
@@ -489,11 +528,26 @@ const server = http.createServer(async (req, res) => {
       cacheControl = 'public, max-age=3600';
     }
 
-    res.writeHead(200, {
+    const compressible = ['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg'].includes(ext);
+    const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    const headers = {
       'Content-Type': contentType,
-      'Cache-Control': cacheControl
-    });
-    fs.createReadStream(normalizedFilePath).pipe(res);
+      'Cache-Control': cacheControl,
+      'Vary': 'Accept-Encoding'
+    };
+
+    if (compressible && /\bbr\b/.test(acceptEncoding)) {
+      headers['Content-Encoding'] = 'br';
+      res.writeHead(200, headers);
+      fs.createReadStream(normalizedFilePath).pipe(zlib.createBrotliCompress()).pipe(res);
+    } else if (compressible && /\bgzip\b/.test(acceptEncoding)) {
+      headers['Content-Encoding'] = 'gzip';
+      res.writeHead(200, headers);
+      fs.createReadStream(normalizedFilePath).pipe(zlib.createGzip()).pipe(res);
+    } else {
+      res.writeHead(200, headers);
+      fs.createReadStream(normalizedFilePath).pipe(res);
+    }
   });
 });
 

@@ -131,7 +131,7 @@
     }
   }
 
-  /* ─── Purposeful Scroll Reveals ─── */
+  /* ─── Purposeful Scroll Reveals (with subtle stagger) ─── */
   const revealEls = document.querySelectorAll('.reveal-on-scroll');
   if (revealEls.length > 0) {
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -139,17 +139,30 @@
     } else {
       const revealObserver = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
+          entries.forEach((entry, idx) => {
             if (entry.isIntersecting) {
+              entry.target.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
               entry.target.classList.add('revealed');
               revealObserver.unobserve(entry.target);
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
       revealEls.forEach((el) => revealObserver.observe(el));
     }
+  }
+
+  /* ─── Subtle Parallax on Floating Holographic Accents ─── */
+  const holoAccents = document.querySelectorAll('.holo-accent-float');
+  if (holoAccents.length > 0 && !prefersReducedMotion) {
+    window.addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      holoAccents.forEach((el, i) => {
+        const speed = i % 2 === 0 ? 0.035 : -0.025;
+        el.style.marginTop = `${Math.round(sy * speed)}px`;
+      });
+    }, { passive: true });
   }
 
   /* ─── FAQ Accordion ─── */

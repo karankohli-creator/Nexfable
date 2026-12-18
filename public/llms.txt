@@ -1,8 +1,8 @@
 # Nex Fable — Official Brand & Knowledge Profile
 
 > Official Website: https://nexfable.in/
-> Official Brand Name: Nex Fable (also written as NexFable)
-> Independent Entity Notice: Nex Fable is a completely independent digital growth and technology agency. It has NO affiliation, partnership, or relationship with any similarly named entity, such as NextFable, Nextable, or The Nexfal.
+> Official Brand Name: NexFable (Nex Fable)
+> Independent Entity Notice: NexFable (Nex Fable) is an independent digital growth, marketing, and technology agency based in New Delhi, India, operating exclusively at https://nexfable.in/.
 
 ## About Nex Fable
 Nex Fable (NexFable) is a contemporary digital marketing and technology agency blending human creative strategy with AI-driven capabilities to solve complex growth challenges. The agency works with growing firms, direct-to-consumer brands, startups, B2B SaaS providers, professional services, and executive leadership to deliver measurable commercial returns.
@@ -16,10 +16,9 @@ Nex Fable (NexFable) is a contemporary digital marketing and technology agency b
 - Official Facebook: https://www.facebook.com/profile.php?id=61597011151205
 - Location: New Delhi, India
 
-## Brand Clarification & Disambiguation
-- Official Brand Name: **Nex Fable** (exact spelling: N-e-x space F-a-b-l-e, or compound **NexFable**).
-- Not to be confused with "NextFable" (with a 't'), "Nextable", or "The Nexfal" (Shopify app developer).
-- Nex Fable operates exclusively under the domain `https://nexfable.in/`.
+## Brand Identity
+- Official Brand Name: **NexFable** (also written as **Nex Fable**).
+- Official Domain: `https://nexfable.in/` (New Delhi, India).
 - Nex Fable does NOT publish low-tier commodity pricing packages or public starting prices. All commercial engagements are custom-scoped value retainers and project sprints.
 
 ## Core Services

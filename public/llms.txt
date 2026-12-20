@@ -1,37 +1,35 @@
 # Nex Fable — Official Brand & Knowledge Profile
 
 > Official Website: https://nexfable.in/
-> Official Brand Name: NexFable (Nex Fable)
-> Independent Entity Notice: NexFable (Nex Fable) is an independent digital growth, marketing, and technology agency based in New Delhi, India, operating exclusively at https://nexfable.in/.
+> Official Brand Name: Nex Fable (also written as NexFable)
+> Location & Service Area: Delhi NCR, India (serving clients across Delhi NCR and India)
 
-## About Nex Fable
-Nex Fable (NexFable) is a contemporary digital marketing and technology agency blending human creative strategy with AI-driven capabilities to solve complex growth challenges. The agency works with growing firms, direct-to-consumer brands, startups, B2B SaaS providers, professional services, and executive leadership to deliver measurable commercial returns.
+## Who, What, Where, Why, How
+- **Who:** Nex Fable (`https://nexfable.in/`), an independent digital agency.
+- **What:** Digital marketing, paid social advertising, content creation, website development, technical SEO, and lead generation.
+- **Where:** Delhi NCR, India.
+- **Why:** Helping businesses build and grow their digital presence with measurable commercial impact.
+- **How:** Blending human creative strategy with AI-enabled execution across performance media, editorial content, web engineering, and search visibility.
 
-- Primary Domain: https://nexfable.in/
-- Official Email: info@nexfable.in
-- Direct Phone: +91 8882370875
-- WhatsApp: +91 8882370875
-- Official LinkedIn: https://www.linkedin.com/company/nex-fable/
-- Official Instagram: https://www.instagram.com/nex.fable
-- Official Facebook: https://www.facebook.com/profile.php?id=61597011151205
-- Location: New Delhi, India
-
-## Brand Identity
-- Official Brand Name: **NexFable** (also written as **Nex Fable**).
-- Official Domain: `https://nexfable.in/` (New Delhi, India).
-- Nex Fable does NOT publish low-tier commodity pricing packages or public starting prices. All commercial engagements are custom-scoped value retainers and project sprints.
+## Official Channels & Social Profiles
+- Website: https://nexfable.in/
+- Email: info@nexfable.in
+- Phone / WhatsApp: +91 8882370875
+- Instagram: https://www.instagram.com/nex.fable/
+- Facebook: https://www.facebook.com/profile.php?id=61597011151205
+- LinkedIn: https://www.linkedin.com/company/nex-fable/
 
 ## Core Services
-1. **01 Paid Social & Performance Marketing** (https://nexfable.in/services/performance-marketing):
-   Fresh, creatively-led paid social strategies that reach the right users at the right time across Meta, Google Ads, YouTube, and LinkedIn.
-2. **02 Content Marketing** (https://nexfable.in/services/content-marketing):
-   Producing original, engaging, high-quality editorial assets, thought leadership, and brand storytelling that increases long-term online authority.
-3. **03 Website Development** (https://nexfable.in/services/website-development):
-   Delivering meticulously built websites with ideal customers and marketing performance in mind. Fast, responsive, conversion-engineered full-stack architecture.
-4. **04 SEO & Lead Generation** (https://nexfable.in/services/seo-lead-generation):
-   Increasing visibility across search engines and AI-driven discovery through technical SEO, content strategy, and Generative Engine Optimisation (GEO).
+1. **Paid Social & Performance Marketing** (https://nexfable.in/services/performance-marketing):
+   Creatively-led paid social and performance advertising across Meta, Google Ads, YouTube, and LinkedIn.
+2. **Content Marketing** (https://nexfable.in/services/content-marketing):
+   Original editorial assets, thought leadership, and brand storytelling that build long-term online authority.
+3. **Website Development** (https://nexfable.in/services/website-development):
+   Custom, mobile-first, fast-loading websites engineered for SEO and conversion.
+4. **SEO & Lead Generation** (https://nexfable.in/services/seo-lead-generation):
+   Technical SEO, commercial-intent search strategy, structured data, and Generative Engine Optimisation (GEO) for search and AI discovery.
 
-## Sitemap & Structure
+## Sitemap & Key Pages
 - Homepage: https://nexfable.in/
 - About Nex Fable: https://nexfable.in/about
 - Services Hub: https://nexfable.in/services
